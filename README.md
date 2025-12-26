@@ -1,120 +1,82 @@
-# Data Mart LPMPP Institut Teknologi Sumatera
+# LPMPP Data Mart: Institutional Quality Assurance Analytics
 
-Tugas Besar Pergudangan Data (SD25-31007)  
-Kelompok 06
+> **Project Status:** Completed (Capstone Project)
 
-## Team Members
+> **Role:** Principal Data Engineer & Team Lead
 
-| NIM | Name | Role | Email | Deskripsi |
-| :--- | :--- | :--- | :--- | :--- |
-| 123450071 | Khairunnisa Maharani | Principal Engineer & Team Lead | Khairunnisa.123450071@student.itera.ac.id | Bertanggung Jawab penuh atas development (coding), Arsitektur Sistem, dan Logika inti |
-| 123450110 | Ihsan Maulana Yusuf | Database Administrator |ihsan.123450110@student.itera.ac.id | Bertanggung jawab menjalankan script database dan maintenance file fisik |
-| 123450040 | Aprilia Dewi Hutapea | Technical Writer & ETL Support | aprilia.123450040@student.itera.ac.id | Bertanggung jawab menyusun dokumentasi teknis dan membantu verifikasi proses ETL |
-| 122450061 | Kharisa Harvanny | QA Tester | kharisa.122450061@student.itera.ac.id | Bertanggung jawab melakukan testing akhir dan pelaporan bug |
+## 📌 Project Overview
 
-## Business Domain
+An end-to-end Data Mart solution designed for the **Quality Assurance and Learning Development Institute (LPMPP)** at Institut Teknologi Sumatera (ITERA).
 
-Unit yang dianalisis adalah **Lembaga Penjaminan Mutu dan Pengembangan Pembelajaran (LPMPP) ITERA**.
+This project implements a **Kimball Dimensional Modeling** approach to analyze institutional performance, specifically piloting the **Intellectual Property Management Center (PKKI)** domain. It serves as a blueprint for integrating data across 7 different service centers within the university.
 
-LPMPP bertanggung jawab untuk mengkoordinasikan, melaksanakan, dan mengevaluasi proses penjaminan mutu (seperti Akreditasi dan Audit Internal) serta pengembangan pembelajaran (seperti pengembangan Kurikulum, pelatihan Dosen, dan pengelolaan Karya Intelektual).
+## 🛠️ Tech Stack & Architecture
 
-Lembaga ini menaungi **7 Pusat Layanan**:
-1. Pusat Penjaminan Mutu (PPM)  
-2. Pusat Kurikulum dan Pengembangan Pembelajaran (PKPP)  
-3. Pusat Program Tahap Persiapan Bersama (PTPB)  
-4. Pusat Kelola Karya Intelektual (PKKI)  
-5. Pusat Halal (PH)  
-6. Pusat Implementasi Inovasi (PII)  
-7. Pusat Pengembangan Sumber Daya Manusia (PPSDM)
+- **Methodology:** Kimball Dimensional Modeling (Star Schema)
+- **Database:** SQL Server (hosted on Azure VM)
+- **ETL Orchestration:** SQL Server Integration Services (SSIS)
+- **Visualization:** Power BI Desktop
+- **Languages:** T-SQL, Python
 
-## Objectives
+## 👨‍💻 My Contribution (Principal Engineer)
 
-Tujuan dari proyek *pilot* data mart ini adalah untuk merancang model analitik yang terfokus pada satu domain, yaitu **Pusat Kelola Karya Intelektual (PKKI)**.
+As the **Team Lead and Lead Architect**, I was responsible for the core engineering lifecycle:
 
-Desain data mart ini akan menjadi *blueprint* (cetak biru) untuk usulan pengembangan data mart di 6 pusat layanan lainnya di masa depan.
+- **System Architecture:** Designed the Star Schema and defined the grain for the Data Mart.
+- **ETL Development:** Engineered complex SSIS packages to handle data extraction, transformation, and loading from raw sources into the Data Warehouse.
+- **Logic Implementation:** Wrote the core T-SQL procedures for data staging and fact table population.
+- **Project Management:** Led a team of 4, ensuring code quality and architectural integrity.
 
-## Key Performance Indicators (KPIs)
+---
 
-Data mart ini dirancang untuk melacak KPI utama dari domain pilot project, **Pusat Kelola Karya Intelektual (PKKI)**, berdasarkan capaian "Highlight 2023–2024":
+## 🎯 Business Domain & Objectives
 
-* **Karya Intelektual (PKKI):** Melacak produktivitas KI (contoh capaian: Peringkat 7 Nasional – 92 Paten Sederhana; Peringkat 10 Nasional – 22 Paten)
+The system analyzes the **Intellectual Property Management Center (PKKI)** to track productivity and achievements.
 
-## Architecture
+**Key Performance Indicators (KPIs):**
 
-* **Approach**: Kimball Dimensional Modeling (Fokus pada 1 Star Schema)  
-* **Platform**: SQL Server on Azure VM  
-* **ETL**: SQL Server Integration Services (SSIS)  
-* **Visualization**: Power BI Desktop  
+- **Intellectual Property Productivity:** Tracking the volume and approval status of patents (Simple Patents vs. Patents) to evaluate and compare study programs based on the number of approved intellectual property outputs.
 
-## Data Model (Scope Misi 1)
+**Scope of Data Model (Mission 1):**
+Focused on a single Star Schema for Intellectual Property submission tracking:
 
-Data Model untuk Misi 1 ini difokuskan pada **satu Star Schema** untuk domain PKKI, sesuai dengan *deliverables* `dimensional-model.png` dan `data-dictionary.xlsx`.
+- **Fact Table:** `Fact_PengajuanKI` (Submission Transaction)
+- **Dimensions:**
+  - `Dim_Date` (Temporal analysis)
+  - `Dim_Inventor` (Lecturer/Researcher details)
+  - `Dim_JenisKI` (IP Types: Patent, Copyright, etc.)
+  - `Dim_Status` (Workflow status: Granted, Pending, Rejected)
 
-* **Fact Table:**
-    * `Fact_PengajuanKI`
+---
 
-* **Dimension Tables:**
-    * `Dim_Date` (Kapan diajukan)
-    * `Dim_Inventor` (Siapa yang mengajukan)
-    * `Dim_JenisKI` (Jenis karya: Paten, Paten Sederhana, dll)
-    * `Dim_Status` (Status pengajuan: Granted, Pending, dll)
+## 📂 Repository Structure
 
-## Repository Structure
-```
-├── README.md
-├── docs/
-│   ├── 01-requirements/
-│   │   ├── business-requirements.pdf
-│   │   └── data-sources.md
-│   ├── 02-design/
-│   │   ├── ERD.png
-│   │   ├── dimensional-model.png
-│   │   ├── data-dictionary.xlsx
-│   │   ├── ETL_Mapping_Document.xlsx
-│   │   └── ETL_Architecture_Document.pdf
-│   ├── 03-implementation/
-│   │   ├── Technical_Documentation_Misi2.pdf
-│   │   ├── Technical_Documentation_Misi3.pdf
-│   │   ├── Complete_Documentation_Package.pdf 
-│   │   └── etl-documentation.md           
-│   └── 04-testing/                         
-│   │   ├── Data_Quality_Report.pdf
-│   │   ├── Quality_Metrics_Summary.pdf
-│   │   └── Performance_Test_Report.pdf
-│   └── 05-final-report/
-│       └── Final_Report.pdf
-├── sql/
-│   ├── 01_Create_Database.sql
-│   ├── 02_Create_Dimensions.sql
-│   ├── 03_Create_Facts.sql
-│   ├── 04_Create_Indexes.sql
-│   ├── 05_Create_Partitions.sql
-│   ├── 06_Create_Staging.sql
-│   ├── 08_Data_Quality_Checks.sql      
-│   ├── 09_Test_Queries.sql
-│   ├── 10_Security.sql
-│   ├── 11_Backup.sql
-│   └── 12_ETL_Scheduler.sql          
-├── etl/
-│   ├── packages/
-│   │   └── LPMPP_ETL.dtsx             
-│   ├── scripts/
-│   │   └── generate_haki.py
-│   └── source_data/
-│       ├── Bridge_Pengajuan_Inventor.csv
-│       ├── Dim_Date.csv
-│       ├── Dum_Inventor.csv
-│       ├── Dim_JenisKI.csv
-│       ├── Dim_Status.csv
-│       └── Fact_PengajuanKI.csv           
-├── dashboards/
-│   └── Dashboard_HAKI.pbix
-└── presentations/
-    └── Final_Presentation_Group6.pdf
+This repository contains the full source code for the Database, ETL pipelines, and Documentation.
+
+```text
+├── docs/                   # Business Requirements, ERD, & Mapping Docs
+├── sql/                    # T-SQL Scripts (DDL, Stored Procedures, Security)
+├── etl/                    # SSIS Packages (.dtsx) & Python Helper Scripts
+├── dashboards/             # Power BI Files (.pbix)
+└── presentations/          # Final Presentation Deck
+
 ```
 
-## Documentation
+## 📄 Documentation Links
 
-* [Business Requirements](docs/01-requirements/business-requirements.pdf)  
-* [Data Dictionary](docs/02-design/data-dictionary.xlsx)  
-* [ETL Documentation](docs/03-implementation/etl-documentation.md)  
+For detailed technical specifications, please refer to:
+
+- **[Dimensional Model & Data Dictionary](https://www.google.com/search?q=docs/02-design/)**
+- **[ETL Architecture Document](https://www.google.com/search?q=docs/02-design/ETL_Architecture_Document.pdf)**
+- **[Data Quality Report](https://www.google.com/search?q=docs/04-testing/Data_Quality_Report.pdf)**
+
+---
+
+## 👥 Collaborators (Capstone Team)
+
+_This project was developed as a final assignment for the Data Warehouse Course (SD25-31007)._
+
+- **Khairunnisa Maharani** - Principal Engineer & Team Lead
+- **Ihsan M. Y.** - Database Administrator
+- **Aprilia D. H.** - Technical Writer & ETL Support
+- **Kharisa H.** - QA Tester
